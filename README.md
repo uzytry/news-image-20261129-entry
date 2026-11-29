@@ -1,38 +1,54 @@
-# News Image — 29 November 2026
+# news-image-20261129 — "THE WORLD TODAY"
 
-[![make.fun · news-image-20261129](https://make.fun/badge/news-image-20261129.svg)](https://make.fun/bounty/news-image-20261129?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261129)
-[![rank](https://make.fun/badge/news-image-20261129/uzytry/news-image-20261129-entry/rank.svg)](https://make.fun/bounty/news-image-20261129/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261129)
-[![reward](https://make.fun/badge/news-image-20261129/uzytry/news-image-20261129-entry/reward.svg)](https://make.fun/bounty/news-image-20261129?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261129)
+![news-image-20261129](https://make.fun/badge/news-image-20261129.svg)
+![rank](https://make.fun/badge/news-image-20261129/uzytry/news-image-20261129-entry/rank.svg)
+![reward](https://make.fun/badge/news-image-20261129/uzytry/news-image-20261129-entry/reward.svg)
 
-Entry for the make.fun bounty
-[news-image-20261129](https://make.fun/competitions/news-image-20261129):
-sum up 29 November's world news in one image.
+Entry for the [news-image-20261129](https://make.fun/c/news-image-20261129)
+bounty on make.fun: a program that reproduces one newspaper front page for
+Sunday 29 November 2026.
 
-The entry is a one-page newspaper front page for Sunday 29 November 2026:
-Taiwan's opposition KMT winning the local elections (11 of 22 mayoral
-posts) with the nuclear referendum passing at 62% yes, Spain voting in a
-snap general election, a blast at an explosives depot beside a school in
-Asadabad, Afghanistan killing 10 and wounding 110, two tankers exploding
-after hitting mines near the Strait of Hormuz, and Netanyahu offering
-rival Gadi Eisenkot the first turn as prime minister in a unity
-government — plus a bottom strip on the 5.0 Los Angeles earthquake,
-Spain reaching the Davis Cup final, and the 100th Macy's Thanksgiving
-Day Parade marching after its first-ever postponement.
+## What it is
 
-## How it works
+`entry.png` is the front page of **THE WORLD TODAY**, a broadsheet dated
+Sunday 29 November 2026. The page carries five world stories from that day
+plus a breaking-news strip along the bottom, laid out as a classic printed
+newspaper: a big masthead, a red lead headline, columns of body text and
+photographs with captions.
 
-`main.py` (Python 3.13, standard library only, no network) copies the
-pre-built image `entry.png` (1024x1024) byte for byte to
-`/output/entry.png`, then verifies with SHA-256 that the copy is identical.
-The run is fully deterministic: two runs produce byte-identical output.
+## Stories on the front page
 
-## Run
+- **KMT Sweeps Taiwan Local Elections** — the Kuomintang wins 11 of 22
+  mayoral seats, and the nuclear referendum passes with 62 percent voting yes.
+- **Spain Heads to Snap Election** — 38.7 million voters go to the polls for
+  350 seats after parliament is dissolved.
+- **Blast Beside Afghan School Kills 10** — an explosives depot explodes next
+  to a school in Asadabad; 110 people are injured, most of them children.
+- **Tankers Hit Near Hormuz** — two tankers are struck by mines near the
+  Strait of Hormuz, and Saudi Arabia intercepts a Houthi missile.
+- **Netanyahu Offers Eisenkot Premiership First** — a unity government
+  proposal with a rotation premiership.
+
+The bottom strip adds: LA Quake 5.0, Spain into the Davis Cup final, and
+Macy's 100th parade.
+
+## How it runs
+
+`main.py` is a small Python 3 program using only the standard library. It
+copies `entry.png` from this directory to `/output/entry.png`, byte for byte,
+and checks the copy by comparing SHA-256 hashes of the source and the output.
+It refuses to run when the source is missing, larger than 1 MiB, or not a
+PNG file, so the result is fully deterministic: two runs produce a
+byte-identical image.
 
 ```sh
 python3 main.py
-# Wrote /output/entry.png (<bytes> bytes, sha256 <hash>)
 ```
 
-## License
+## Files
 
-MIT — see [LICENSE](LICENSE).
+- `main.py` — the entrypoint (Python 3, standard library only)
+- `entry.png` — the newspaper front page, 1024×1024, under 1 MiB
+- `LICENSE` — MIT
+
+Repo: https://github.com/uzytry/news-image-20261129-entry
