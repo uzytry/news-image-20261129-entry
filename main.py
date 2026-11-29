@@ -1,35 +1,58 @@
-"""news-image-20261129 entry: copy the pre-built newspaper front page
-for Sunday 29 November 2026 to /output/entry.png, byte for byte.
+#!/usr/bin/env python3
+"""news-image-20261129: emit the pre-built newspaper front page.
 
-Standard library only, no network. Fully deterministic: two runs
-produce byte-identical output.
+Reads entry.png next to this script and writes it, byte for byte, to
+/output/entry.png. Standard library only, no network access, fully
+deterministic: every run produces the identical file.
 """
 
 import hashlib
-import os
+import pathlib
 import sys
 
-SOURCE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "entry.png")
-OUTPUT_DIR = "/output"
-OUTPUT = os.path.join(OUTPUT_DIR, "entry.png")
+HERE = pathlib.Path(__file__).resolve().parent
+SOURCE_PATH = HERE / "entry.png"
+DEST_DIR = pathlib.Path("/output")
+DEST_PATH = DEST_DIR / "entry.png"
+
+
+MAX_BYTES = 1 << 20  # bounty limit: the image must fit in 1 MiB
+PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
+
+
+def digest(path):
+    hasher = hashlib.sha256()
+    with open(path, "rb") as handle:
+        for chunk in iter(lambda: handle.read(1 << 20), b""):
+            hasher.update(chunk)
+    return hasher.hexdigest()
+
+
+def fail(message):
+    print(f"error: {message}", file=sys.stderr)
+    raise SystemExit(1)
 
 
 def main():
-    if not os.path.isfile(SOURCE):
-        print(f"error: {SOURCE} not found", file=sys.stderr)
-        sys.exit(1)
-    with open(SOURCE, "rb") as f:
-        data = f.read()
-    source_hash = hashlib.sha256(data).hexdigest()
-    os.makedirs(OUTPUT_DIR, exist_ok=True)
-    with open(OUTPUT, "wb") as f:
-        f.write(data)
-    with open(OUTPUT, "rb") as f:
-        written_hash = hashlib.sha256(f.read()).hexdigest()
+    if not SOURCE_PATH.is_file():
+        fail(f"source image not found: {SOURCE_PATH}")
+
+    blob = SOURCE_PATH.read_bytes()
+    if len(blob) > MAX_BYTES:
+        fail(f"source image is {len(blob)} bytes, over the 1 MiB limit")
+    if not blob.startswith(PNG_SIGNATURE):
+        fail("source image is not a PNG file")
+
+    source_hash = digest(SOURCE_PATH)
+
+    DEST_DIR.mkdir(parents=True, exist_ok=True)
+    DEST_PATH.write_bytes(blob)
+
+    written_hash = digest(DEST_PATH)
     if written_hash != source_hash:
-        print("error: output hash does not match source", file=sys.stderr)
-        sys.exit(1)
-    print(f"Wrote {OUTPUT} ({len(data)} bytes, sha256 {written_hash})")
+        fail("output hash does not match source hash")
+
+    print(f"Wrote {DEST_PATH} ({len(blob)} bytes, sha256 {written_hash})")
 
 
 if __name__ == "__main__":
